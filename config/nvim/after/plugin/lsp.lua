@@ -81,6 +81,20 @@ lsp.config["r_language_server"] = {
 lsp.enable("r_language_server")
 
 -- ===============================
+-- Astro
+-- ===============================
+lsp.config["astro"] = {
+	before_init = function(_, config)
+		config.init_options = config.init_options or {}
+		config.init_options.typescript = config.init_options.typescript or {}
+		-- The exact directory path containing tsserverlibrary.js
+		config.init_options.typescript.tsdk =
+			"/Users/moacir/.volta/tools/image/packages/typescript/lib/node_modules/typescript/lib"
+	end,
+}
+lsp.enable("astro")
+
+-- ===============================
 -- Ember / Glimmer
 -- ===============================
 
@@ -97,25 +111,25 @@ lsp.config["ember"] = {
 }
 lsp.enable("ember")
 
-lsp.config["glint"] = {
-	cmd = { "glint-language-server" },
-	filetypes = {
-		"html.handlebars",
-		"handlebars",
-		"typescript",
-		"javascript",
-		"typescript.glimmer",
-		"javascript.glimmer",
-	},
-	root_markers = {
-		".glintrc.yml",
-		".glintrc",
-		".glintrc.json",
-		".glintrc.js",
-		"glint.config.js",
-		"package.json",
-	},
-}
-lsp.enable("glint")
+-- lsp.config["glint"] = {
+-- 	cmd = { "glint-language-server" },
+-- 	filetypes = {
+-- 		"html.handlebars",
+-- 		"handlebars",
+-- 		"typescript",
+-- 		"javascript",
+-- 		"typescript.glimmer",
+-- 		"javascript.glimmer",
+-- 	},
+-- 	root_markers = {
+-- 		".glintrc.yml",
+-- 		".glintrc",
+-- 		".glintrc.json",
+-- 		".glintrc.js",
+-- 		"glint.config.js",
+-- 		"package.json",
+-- 	},
+-- }
+-- lsp.enable("glint")
 
 require("mason").setup({})

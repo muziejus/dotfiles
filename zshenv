@@ -87,3 +87,6 @@ IRCSERVER='irc.omnitel.net'
 #IRCSERVER='irc.emory.edu'
 #IRCSERVER='irc.lagged.org'
 export IRCNAME IRCNICK IRCPATH IRCSERVER
+path=('$HOME/cdpr8/_cdp/_cdprogs' $path)
+export PATH
+
